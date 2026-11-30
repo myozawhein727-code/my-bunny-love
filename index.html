@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe5ef">
+<title>My Bunnyツ♡</title>
+<style>
+*{box-sizing:border-box}
+html{min-height:100%;background:#fff0f5}
+body{
+  margin:0; min-height:100vh; padding:34px 16px 48px;
+  font-family:Georgia,serif; text-align:center; overflow-x:hidden;
+  background:radial-gradient(circle at top,#fffafd 0,#ffe8f0 48%,#ffd8e7 100%);
+  color:#d94f83;
+}
+h1{
+  margin:8px 0 28px; font-size:clamp(30px,7vw,48px);
+  font-weight:600; text-shadow:0 3px 14px #ffffff;
+}
+.gallery{
+  width:min(100%,900px); margin:0 auto;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(12px,3vw,22px); align-items:start;
+}
+.photo{
+  min-width:0; padding:8px; border-radius:20px;
+  background:rgba(255,255,255,.88);
+  box-shadow:0 8px 24px rgba(191,91,132,.18);
+}
+.photo img{
+  display:block; width:100%; height:auto; aspect-ratio:4/5;
+  object-fit:cover; border-radius:14px;
+}
+.hearts{
+  padding:10px 0 3px; font-family:Arial,sans-serif;
+  font-size:clamp(17px,4vw,23px); letter-spacing:7px;
+  color:#ed6d9d; line-height:1;
+}
+.photo:last-child{grid-column:1/-1;width:min(68%,430px);justify-self:center}
+.floating-heart{
+  position:fixed; bottom:-36px; z-index:3; pointer-events:none;
+  color:#ef78a4; opacity:0; animation:float-up linear forwards;
+  text-shadow:0 2px 8px #fff;
+}
+@keyframes float-up{
+  10%{opacity:.8}
+  100%{transform:translateY(-115vh) rotate(35deg);opacity:0}
+}
+@media(max-width:420px){
+  body{padding:25px 11px 36px}
+  .gallery{gap:10px}
+  .photo{padding:6px;border-radius:15px}
+  .photo img{border-radius:10px}
+  .photo:last-child{width:74%}
+}
+@media(prefers-reduced-motion:reduce){
+  .floating-heart{display:none}
+}
+</style>
+</head>
+<body>
+<h1>My Bunnyツ♡</h1>
+
+<main class="gallery" aria-label="Photo gallery">
+  <div class="photo"><img src="photo1.jpg" alt="Photo 1"><div class="hearts">♥ ♡ ♥</div></div>
+  <div class="photo"><img src="photo2.jpg" alt="Photo 2"><div class="hearts">♡ ♥ ♡</div></div>
+  <div class="photo"><img src="photo3.jpg" alt="Photo 3"><div class="hearts">♥ ♡ ♥</div></div>
+  <div class="photo"><img src="photo4.jpg" alt="Photo 4"><div class="hearts">♡ ♥ ♡</div></div>
+  <div class="photo"><img src="photo5.jpg" alt="Photo 5"><div class="hearts">♥ ♡ ♥</div></div>
+</main>
+
+<script>
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reducedMotion) {
+  setInterval(() => {
+    const heart = document.createElement('span');
+    heart.className = 'floating-heart';
+    heart.textContent = Math.random() > .5 ? '♥' : '♡';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (15 + Math.random() * 19) + 'px';
+    heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10500);
+  }, 650);
+}
+</script>
+</body>
+</html>
